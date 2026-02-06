@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💝</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4145a;
+            --primary-dark: #b01148;
+            --secondary: #ff6b9d;
+            --accent: #ffd700;
+            --bg-start: #1a0a0e;
+            --bg-end: #3d1f2e;
+            --text-light: #fff;
+            --text-muted: #f5d1dc;
+            --shadow-glow: 0 0 40px rgba(212, 20, 90, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 20, 90, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 107, 157, 0.15) 0%, transparent 50%);
+            animation: gradientShift 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Particle system */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: particleFloat 15s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Floating hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: float 12s ease-in-out infinite;
+            opacity: 0;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.8));
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 0.9;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(26, 10, 14, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 20, 90, 0.3);
+            border-radius: 24px;
+            padding: 60px 50px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.6),
+                inset 0 0 60px rgba(212, 20, 90, 0.1);
+            text-align: center;
+            max-width: 650px;
+            width: 100%;
+            animation: cardEntrance 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            to { left: 100%; }
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .gif-container {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .gif-container img {
+            max-width: 320px;
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 
+                0 10px 40px rgba(212, 20, 90, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .gif-container img:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 
+                0 15px 50px rgba(212, 20, 90, 0.6),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-light);
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 30px rgba(212, 20, 90, 0.8);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 30px rgba(212, 20, 90, 0.8),
+                    0 0 60px rgba(212, 20, 90, 0.4);
+            }
+            50% {
+                text-shadow: 
+                    0 0 40px rgba(212, 20, 90, 1),
+                    0 0 80px rgba(212, 20, 90, 0.6);
+            }
+        }
+
+        .question {
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        button {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            padding: 18px 45px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.08) translateY(-4px);
+            box-shadow: 
+                0 12px 35px rgba(212, 20, 90, 0.6),
+                0 0 40px rgba(212, 20, 90, 0.4);
+        }
+
+        .no-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .no-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+
+        /* Love meter */
+        .love-meter-container {
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .meter-label {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .love-meter {
+            width: 100%;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .love-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+            border-radius: 20px;
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 
+                0 0 20px rgba(212, 20, 90, 0.6),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-fill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: fillShine 2s infinite;
+        }
+
+        @keyframes fillShine {
+            to { left: 100%; }
+        }
+
+        .love-slider {
+            width: 100%;
+            margin-top: 25px;
+            height: 8px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .love-slider::-webkit-slider-track {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .love-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(212, 20, 90, 0.8);
+            transition: transform 0.2s;
+        }
+
+        .love-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.3);
+        }
+
+        .love-slider::-moz-range-track {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .love-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(212, 20, 90, 0.8);
+            transition: transform 0.2s;
+        }
+
+        .love-slider::-moz-range-thumb:hover {
+            transform: scale(1.3);
+        }
+
+        .love-percentage {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-top: 20px;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(212, 20, 90, 0.6);
+            animation: percentagePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes percentagePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            animation: confettiFall 4s linear;
+            z-index: 100;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Celebration */
+        .celebration {
+            font-size: 4rem;
+            margin: 25px 0;
+            animation: celebrate 1.5s ease-in-out infinite;
+        }
+
+        @keyframes celebrate {
+            0%, 100% {
+                transform: rotate(-15deg) scale(1);
+            }
+            25% {
+                transform: rotate(15deg) scale(1.15);
+            }
+            50% {
+                transform: rotate(-15deg) scale(1);
+            }
+            75% {
+                transform: rotate(15deg) scale(1.15);
+            }
+        }
+
+        .love-message {
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            margin: 20px 0;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .attempts {
+            font-size: 1rem;
+            color: var(--secondary);
+            margin-top: 20px;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .card {
+                padding: 40px 30px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .question {
+                font-size: 1.3rem;
+            }
+            
+            button {
+                font-size: 1rem;
+                padding: 14px 35px;
+            }
+
+            .gif-container img {
+                max-width: 280px;
+            }
+
+            .love-percentage {
+                font-size: 2.2rem;
+            }
+
+            .celebration {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .question {
+                font-size: 1.1rem;
+            }
+
+            button {
+                font-size: 0.9rem;
+                padding: 12px 28px;
+            }
+
+            .button-container {
+                gap: 15px;
+            }
+        }
+
+        /* Loading animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .stage {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Floating hearts -->
+    <div class="floating-hearts" id="hearts"></div>
+    
+    <div class="container">
+        <div class="card">
+            <!-- Stage 1: First Question -->
+            <div id="stage1" class="stage">
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWU4cWh5ZDRuZnRmZjBkd2M3cTNhNGFjMWRyaXN0b3IxYXR5aXN5eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Cute">
+                </div>
+                <h1>Hey You 💖</h1>
+                <p class="question">Quick question... do you think I'm adorable?</p>
+                <div class="button-container">
+                    <button class="yes-btn" id="yesBtn1" onclick="stage2()">Absolutely! ✨</button>
+                    <button class="no-btn" id="noBtn1" onclick="moveNoButton(this)">Not Really</button>
+                </div>
+                <p class="attempts" id="attempts1"></p>
+            </div>
+
+            <!-- Stage 2: Love Meter -->
+            <div id="stage2" class="stage hidden">
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHU5OGxtMTRvZ3V0YTFzaWp1MXEwb3E0NzljMW4xaGJsNnIzYnF4MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/UVk5yzljef0kGiayL1/giphy.gif" alt="Love">
+                </div>
+                <h1>Really? 🥰</h1>
+                <p class="question">On a scale from cute to absolutely irresistible...</p>
+                <div class="love-meter-container">
+                    <p class="meter-label">How much do you adore me?</p>
+                    <div class="love-meter">
+                        <div class="love-fill" id="loveFill" style="width: 10%;">
+                            <span id="fillText">10%</span>
+                        </div>
+                    </div>
+                    <input type="range" min="10" max="1000" value="10" id="loveSlider" class="love-slider">
+                    <p class="love-percentage" id="lovePercentage">10%</p>
+                </div>
+                <button class="yes-btn" onclick="stage3()">Continue ➜</button>
+            </div>
+
+            <!-- Stage 3: The Big Question -->
+            <div id="stage3" class="stage hidden">
+                <div class="gif-container">
+                    <img id="questionGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWtvZGE1MXF5OGhlc2poZjc1amJndGRvZW1qa3B3emgybno5NmcwNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/uw0KpagtwEJtC/giphy.gif" alt="Please">
+                </div>
+                <h1>So... 💕</h1>
+                <p class="question" id="bigQuestion">Will you be my Valentine? 🌹</p>
+                <div class="button-container">
+                    <button class="yes-btn" id="yesBtn3" onclick="celebrate()">Yes! 💝</button>
+                    <button class="no-btn" id="noBtn3" onclick="shrinkNoButton()">No Thanks</button>
+                </div>
+                <p class="attempts" id="attempts3"></p>
+            </div>
+
+            <!-- Stage 4: Celebration -->
+            <div id="celebration" class="stage hidden">
+                <div class="celebration">🎉 💖 🎊</div>
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2lwdGY0OHdlZjY2YWJsMHJiY3Fnb2p5dTlzNGRscmd2bHpvN3I2YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/UVk5yzljef0kGiayL1/giphy.gif" alt="Happy">
+                </div>
+                <h1>You Said Yes!</h1>
+                <p class="love-message">I knew you couldn't resist! 😊</p>
+                <p class="love-message">You've just made me the happiest person in the universe! ✨</p>
+                <p class="love-message" style="margin-top: 30px; font-size: 1.2rem;">
+                    Can't wait to celebrate Valentine's Day with you! 💕
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('particles').appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 20000);
+        }
+
+        // Create initial particles
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => createParticle(), i * 200);
+        }
+        setInterval(createParticle, 500);
+
+        // Create floating hearts
+        function createHeart() {
+            const hearts = ['❤️', '💖', '💝', '💗', '💓', '💕', '💘', '💞'];
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 6 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            heart.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 16000);
+        }
+
+        setInterval(createHeart, 400);
+
+        // Stage 1: First question with evasive button
+        let noAttempts1 = 0;
+        function moveNoButton(btn) {
+            noAttempts1++;
+            
+            // Calculate safe positions away from edges
+            const btnWidth = btn.offsetWidth;
+            const btnHeight = btn.offsetHeight;
+            const maxX = window.innerWidth - btnWidth - 40;
+            const maxY = window.innerHeight - btnHeight - 40;
+            
+            const x = Math.random() * maxX + 20;
+            const y = Math.random() * maxY + 20;
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.transition = 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            
+            const messages = [
+                "Oops! The button moved! 😄",
+                "Come on, you know the truth! 😉",
+                "Stop chasing me! 😂",
+                "Just say yes already! 💕",
+                "This is getting ridiculous! 🤣",
+                "Fine, I'll keep running! 🏃",
+                "You can't catch me! 😜"
+            ];
+            
+            document.getElementById('attempts1').textContent = messages[Math.min(noAttempts1 - 1, messages.length - 1)];
+            
+            // Make Yes button bigger
+            const yesBtn = document.getElementById('yesBtn1');
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize * 1.08) + 'px';
+            yesBtn.style.padding = (parseFloat(window.getComputedStyle(yesBtn).padding) * 1.05) + 'px';
+        }
+
+        function stage2() {
+            document.getElementById('stage1').classList.add('hidden');
+            document.getElementById('stage2').classList.remove('hidden');
+        }
+
+        // Stage 2: Love meter with smooth interactions
+        const slider = document.getElementById('loveSlider');
+        const loveFill = document.getElementById('loveFill');
+        const fillText = document.getElementById('fillText');
+        const lovePercentage = document.getElementById('lovePercentage');
+
+        slider.addEventListener('input', function() {
+            const value = this.value;
+            const percentage = Math.min((value / 10), 100);
+            loveFill.style.width = percentage + '%';
+            fillText.textContent = value + '%';
+            
+            if (value > 500) {
+                lovePercentage.innerHTML = value + '%<br><span style="font-size: 1.5rem;">🚀 TO INFINITY!</span>';
+            } else if (value > 300) {
+                lovePercentage.innerHTML = value + '%<br><span style="font-size: 1.5rem;">😍 AMAZING!</span>';
+            } else if (value > 150) {
+                lovePercentage.innerHTML = value + '%<br><span style="font-size: 1.5rem;">🥰 SWEET!</span>';
+            } else if (value > 100) {
+                lovePercentage.innerHTML = value + '%<br><span style="font-size: 1.5rem;">💕 NICE!</span>';
+            } else {
+                lovePercentage.textContent = value + '%';
+            }
+        });
+
+        function stage3() {
+            document.getElementById('stage2').classList.add('hidden');
+            document.getElementById('stage3').classList.remove('hidden');
+        }
+
+        // Stage 3: The big question with dynamic elements
+        let noAttempts3 = 0;
+        function shrinkNoButton() {
+            noAttempts3++;
+            const noBtn = document.getElementById('noBtn3');
+            const yesBtn = document.getElementById('yesBtn3');
+            const questionGif = document.getElementById('questionGif');
+            const bigQuestion = document.getElementById('bigQuestion');
+            
+            // Shrink No button
+            const currentPadding = parseFloat(window.getComputedStyle(noBtn).padding);
+            const currentFont = parseFloat(window.getComputedStyle(noBtn).fontSize);
+            noBtn.style.padding = Math.max(currentPadding * 0.75, 3) + 'px ' + Math.max(currentPadding * 0.75, 8) + 'px';
+            noBtn.style.fontSize = Math.max(currentFont * 0.75, 9) + 'px';
+            
+            // Grow Yes button
+            const currentYesPadding = parseFloat(window.getComputedStyle(yesBtn).padding);
+            const currentYesFont = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.padding = (currentYesPadding * 1.12) + 'px';
+            yesBtn.style.fontSize = (currentYesFont * 1.12) + 'px';
+            
+            // Change messages and GIFs
+            const messages = [
+                "Wait... are you sure? 🥺",
+                "Please reconsider! 🥹",
+                "Think about all the good times! 💭",
+                "You're breaking my heart here! 💔",
+                "One more chance? Pretty please? 🙏",
+                "I promise I'll be the best Valentine! 😢",
+                "Don't do this to me! 😭"
+            ];
+            
+            const sadGifs = [
+                "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWtvZGE1MXF5OGhlc2poZjc1amJndGRvZW1qa3B3emgybno5NmcwNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/uw0KpagtwEJtC/giphy.gif",
+                "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHpzZjRnaWJ1aG9hczB0cWo5aWNnanM0b3F4NWptOHdhZXV2bGNwZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L95W4wv8nnb9K/giphy.gif",
+                "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMW9veXFkeHhvOXltNXdpMnF0NWN5emZwZHR5cDdxdHJkczM4YWZscCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/JER2en0ZRiGUE/giphy.gif"
+            ];
+            
+            bigQuestion.textContent = messages[Math.min(noAttempts3 - 1, messages.length - 1)];
+            questionGif.src = sadGifs[Math.min(noAttempts3 - 1, sadGifs.length - 1)];
+            
+            if (noAttempts3 >= 6) {
+                noBtn.style.display = 'none';
+                bigQuestion.textContent = "The 'No' button gave up! It's meant to be! 💖";
+                document.getElementById('attempts3').textContent = "Destiny has spoken! ✨";
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('stage3').classList.add('hidden');
+            document.getElementById('celebration').classList.remove('hidden');
+            
+            // Create epic confetti explosion
+            const colors = ['#d4145a', '#ff6b9d', '#ffd700', '#ff69b4', '#ff1744'];
+            
+            for (let i = 0; i < 200; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-20px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (Math.random() * 8 + 6) + 'px';
+                    confetti.style.height = (Math.random() * 8 + 6) + 'px';
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    confetti.style.opacity = Math.random() * 0.5 + 0.5;
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4500);
+                }, i * 20);
+            }
+        }
+
+        // Add touch support for mobile
+        document.addEventListener('touchstart', function() {}, {passive: true});
+    </script>
+</body>
+</html>
